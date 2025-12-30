@@ -1,0 +1,12 @@
+services:
+  sauron:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+    environment:
+      - FLASK_APP=src.frontend:app
+    volumes:
+      - ./tinyllama-sauron.gguf:/app/tinyllama-sauron.gguf:ro
